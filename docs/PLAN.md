@@ -50,7 +50,7 @@ npm test        # node --test tests/*.test.mjs
   - **Structure:** the 12 tabs in PRD order (Config hidden, no retired tab); headers equal the PRD columns of every tab; 200 preformatted rows; ToDo hides Done and Cancelled by default and Jobs has a filter.
   - **Config and Settings:** Config lists equal the PRD, `next_stages` are valid stages and the manifest matches the actual headers; Settings keys, values and the `default` column as in the PRD, `configuration_revision` 22.
   - **Validation and formats:** every Config list feeds a dropdown, boolean columns are checkboxes, free-text columns have no validation; no duplicate conditional-format rules; Jobs stages coloured; the Dashboard is protected.
-  - **Dashboard:** the read-only Settings block linking to the Settings tab, My applications as one `SORT(FILTER())` over Jobs (closed and blocked hidden) and the Run performance block.
+  - **Dashboard:** the read-only Settings block linking to the Settings tab, My applications as one `SORT(FILTER())` over Jobs (only closed and blocked hidden; empty rows dropped by a blank company) and the Run performance block.
   - **`Agents` rule catalogue:** AG-00 first; rows, roles and `triggers` as in the PRD, enabled and non-empty; every PRD `R-xx` marker exactly once, in the row the PRD names; at most 22,000 characters in total, agent-neutral, no revisions, docs or retired names; the send, draft, data and approval-threshold rules (R-01, R-02, R-11, R-40) say what they must.
   - **Privacy and retired names** (`tests/retired.mjs`): no personal or pipeline data; no retired tab, column, list value or Settings key in any cell, note or defined name.
   - **SearchQueries:** shared default searches only; LinkedIn, Indeed, web search and Facebook enabled.
