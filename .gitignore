@@ -1,0 +1,29 @@
+# Private candidate data, live workbooks and output documents
+private/
+data/
+applications/
+output/
+*.local.xlsx
+*personal*.xlsx
+CV-*.pdf
+cover-letter-*.pdf
+*.eml
+!sim/fixtures/**/*.eml
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+token*.json
+
+# Editors and OS
+.idea/
+node_modules/
+*.iml
+.DS_Store
+.~lock.*#
+
+# Local personal data: exports, dumps, anonymization mapping, simulation output (never committed)
+var/
