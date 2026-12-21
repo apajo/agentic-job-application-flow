@@ -114,7 +114,7 @@ The scheduled run searches for offers and finishes every unfinished application 
 - **Limits:** Every strong match gets its documents in the run that finds it (`max_applications_per_run` 0 = no limit; set a small number if your agent cannot finish long runs); up to 10 new offers per run (the first run, with Jobs empty, has no limit).
 - **Dashboard:** Protected: it is all formulas, so edit the other tabs instead (Sheets shows a warning, or blocks other editors). Its Settings panel shows the main settings and links to the Settings tab, where you change them.
 - **Social Leads:** Facebook/aggregator posts stay `vacancy_status=Unknown` until verified open on an employer site.
-- **Hidden by default:** closed and blocked applications are left out of the Dashboard list and of the *My applications* view in **Jobs**.
+- **Hidden by default:** closed and blocked jobs are left out of the Dashboard list (every other job is shown, also found offers without a stage yet) and of the *My applications* view in **Jobs**.
 - **Logs:** compact by default (about 15 rows a run); set `run_log_level` to `full` to debug. The setup chat offers to delete old info rows (`log_retention_days`).
 - **Slow browser:** a connected browser whose page snapshots time out makes form submissions slow; that is outside the sheet. The agent tries each browser your agent app offers (cloud or built-in first, your signed-in browser for sites that need a sign-in) and hands a form back to you after one failed retry. Run performance on the Dashboard shows slow runs.
 - **Mail limits:** with a mail connector that allows few calls a day, set `mail_run_hour` so mail is read once a day.
