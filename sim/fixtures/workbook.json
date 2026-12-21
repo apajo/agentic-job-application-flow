@@ -1,0 +1,215 @@
+{
+  "note": "Fictional rows put over the template.xlsx seed (sim/anonymize.mjs).",
+  "sheets": {
+    "Candidate": [
+      {
+        "key": "full_name",
+        "section": "profile",
+        "value": "Robin Example"
+      },
+      {
+        "key": "preferred_name",
+        "section": "profile",
+        "value": "Robin"
+      },
+      {
+        "key": "email",
+        "section": "profile",
+        "value": "robin@example.com"
+      },
+      {
+        "key": "phone",
+        "section": "profile",
+        "value": "+372 0000 0001"
+      },
+      {
+        "key": "location",
+        "section": "profile",
+        "value": "City A"
+      },
+      {
+        "key": "timezone",
+        "section": "profile",
+        "value": "UTC"
+      },
+      {
+        "key": "professional_headline",
+        "section": "profile",
+        "value": "Backend developer (fictional profile)"
+      },
+      {
+        "key": "professional_summary",
+        "section": "profile",
+        "value": "Fictional backend developer used for simulated runs."
+      },
+      {
+        "key": "current_title",
+        "section": "profile",
+        "value": "Backend developer"
+      },
+      {
+        "key": "seniority_level",
+        "section": "profile",
+        "value": "senior"
+      },
+      {
+        "key": "years_of_experience",
+        "section": "profile",
+        "value": "8"
+      },
+      {
+        "key": "languages",
+        "section": "profile",
+        "value": "English C1"
+      },
+      {
+        "key": "professional_background",
+        "section": "narrative",
+        "value": "Fictional: eight years of backend work at Example Employer Ltd."
+      },
+      {
+        "key": "preferred_roles",
+        "section": "preference",
+        "value": "Backend developer"
+      },
+      {
+        "key": "preferred_work_modes",
+        "section": "preference",
+        "value": "Remote, Hybrid"
+      },
+      {
+        "key": "PHP",
+        "section": "skill",
+        "value": "advanced, fictional"
+      },
+      {
+        "key": "Symfony",
+        "section": "skill",
+        "value": "advanced, fictional"
+      },
+      {
+        "key": "Java",
+        "section": "skill",
+        "value": "advanced, fictional"
+      },
+      {
+        "key": "SQL",
+        "section": "skill",
+        "value": "advanced, fictional"
+      },
+      {
+        "key": "PostgreSQL",
+        "section": "skill",
+        "value": "advanced, fictional"
+      },
+      {
+        "key": "Docker",
+        "section": "skill",
+        "value": "advanced, fictional"
+      },
+      {
+        "key": "TypeScript",
+        "section": "skill",
+        "value": "advanced, fictional"
+      },
+      {
+        "key": "AWS",
+        "section": "skill",
+        "value": "advanced, fictional"
+      }
+    ],
+    "CandidateExperience": [
+      {
+        "experience_id": "EXP-001",
+        "kind": "job",
+        "organization": "Example Employer Ltd",
+        "position": "Backend developer",
+        "start_date": "2018-01-01",
+        "responsibilities": "Fictional: built and ran web services.",
+        "technologies": "PHP, Java, SQL",
+        "evidence_source": "fictional"
+      }
+    ],
+    "Settings": [
+      {
+        "key": "environment",
+        "value": "dev"
+      }
+    ],
+    "Occupations": [
+      {
+        "occupation_id": "OCC-001",
+        "occupation_name": "Backend developer",
+        "enabled": true,
+        "priority": "high",
+        "required_skills": "PHP, Java, Docker, PostgreSQL",
+        "seniority": "Mid, Senior",
+        "locations": "City A, Remote (EU)",
+        "work_modes": "Remote, Hybrid",
+        "excluded_roles": "Account manager, Recruiter, Support engineer",
+        "min_salary_gross_monthly_eur": 3000,
+        "instructions": "Fictional occupation for simulated runs."
+      },
+      {
+        "occupation_id": "OCC-002",
+        "occupation_name": "Data analyst",
+        "enabled": true,
+        "priority": "medium",
+        "required_skills": "SQL, Power BI, Excel",
+        "seniority": "Junior, Mid",
+        "locations": "City B",
+        "work_modes": "Hybrid, On-site",
+        "excluded_roles": "Account manager",
+        "min_salary_gross_monthly_eur": 2200,
+        "instructions": "Fictional occupation for simulated runs."
+      },
+      {
+        "occupation_id": "OCC-003",
+        "occupation_name": "Delivery driver",
+        "enabled": false,
+        "priority": "low",
+        "required_skills": "Driving licence C",
+        "seniority": null,
+        "locations": "City C",
+        "work_modes": "On-site",
+        "excluded_roles": null,
+        "min_salary_gross_monthly_eur": 1800,
+        "instructions": "Fictional, disabled: its query must not run."
+      }
+    ],
+    "SearchQueries": [
+      {
+        "query_id": "QRY-101",
+        "occupation_id": "OCC-001",
+        "enabled": true,
+        "source": "other",
+        "query": "java",
+        "notes": "Fictional"
+      },
+      {
+        "query_id": "QRY-102",
+        "occupation_id": "OCC-001",
+        "enabled": true,
+        "source": "other",
+        "query": "php",
+        "notes": "Fictional"
+      },
+      {
+        "query_id": "QRY-103",
+        "occupation_id": "OCC-002",
+        "enabled": true,
+        "source": "other",
+        "query": "sql",
+        "notes": "Fictional"
+      },
+      {
+        "query_id": "QRY-104",
+        "occupation_id": "OCC-003",
+        "enabled": true,
+        "source": "other",
+        "query": "driver",
+        "notes": "Occupation disabled"
+      }
+    ]
+  }
+}
