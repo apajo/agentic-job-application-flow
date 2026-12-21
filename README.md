@@ -23,7 +23,7 @@ The workbook is the whole system:
 
 - **Google Drive Connector:** Read/write Google Sheets and create Google Docs.
 - **Gmail Connector:** Create email drafts, and send the ones you approve (or Mailbox MCP for non-Gmail accounts). Without send permission, you send approved drafts yourself.
-- **Browser (Optional):** Lets the agent submit approved web-form and portal applications.
+- **Browser (Optional):** Lets the agent read job sites that need a sign-in and submit approved web-form and portal applications (including job-site portals you are signed in to). Without one, approved forms stay **Approved** and the report says `Waiting for a browser` until a run has one.
 - **Scheduler (Optional):** Run prompts automatically every 12 hours (or run by hand / via cron).
 
 ## Setup
@@ -88,7 +88,9 @@ The scheduled run searches for offers and finishes every unfinished application 
 
 ### 3. Sign-ins
 
-- Complete job site sign-ins when requested in manual runs or queued in **ToDo**.
+- Sign in once to the job sites you keep (LinkedIn, Facebook, job portals) in the browser your agent app uses for runs; scheduled runs reuse that session. Each agent app that runs your schedule needs its own sign-in (for example the Claude desktop app uses your Chrome through Claude in Chrome; ChatGPT's agent keeps sign-ins in its own browser).
+- When a session is missing or expired, a manual run asks you to sign in and a scheduled run adds one **Sign in needed** task per site to **ToDo**. Sign in, and the next run that finds the session working sets the task **Done**.
+- In a signed-in session the agent only reads and submits applications you approved; it never posts, messages, connects or changes settings.
 
 ## Editing prompts
 
@@ -114,7 +116,7 @@ The scheduled run searches for offers and finishes every unfinished application 
 - **Social Leads:** Facebook/aggregator posts stay `vacancy_status=Unknown` until verified open on an employer site.
 - **Hidden by default:** closed and blocked applications are left out of the Dashboard list and of the *My applications* view in **Jobs**.
 - **Logs:** compact by default (about 15 rows a run); set `run_log_level` to `full` to debug. The setup chat offers to delete old info rows (`log_retention_days`).
-- **Slow browser:** a connected browser whose page snapshots time out makes form submissions slow; that is outside the sheet. The agent uses its cloud or built-in browser for forms by default and hands a form back to you after one failed retry. Run performance on the Dashboard shows slow runs.
+- **Slow browser:** a connected browser whose page snapshots time out makes form submissions slow; that is outside the sheet. The agent tries each browser your agent app offers (cloud or built-in first, your signed-in browser for sites that need a sign-in) and hands a form back to you after one failed retry. Run performance on the Dashboard shows slow runs.
 - **Mail limits:** with a mail connector that allows few calls a day, set `mail_run_hour` so mail is read once a day.
 - **Stages:** An application is `ready` (materials prepared) as soon as both documents, the method and the target are in place; open questions stay in its ToDo task and nothing is sent until they are answered.
 
