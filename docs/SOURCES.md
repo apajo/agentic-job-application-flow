@@ -29,7 +29,7 @@ Findings (December 2026) behind the requirements for job sources, lead verificat
 | Perplexity Comet | Yes | Scheduled tasks could not act in the browser at launch *(unverified)* | Shown to obey hidden page instructions |
 | Chrome DevTools MCP `--autoConnect`, Playwright MCP `--extension` | Yes, via the running Chrome | No: Chrome asks to allow each connection (DevTools MCP) | Vendor-neutral, but the machine and Chrome must be running ([DevTools](https://developer.chrome.com/docs/devtools/agents/use-cases/auto-connect), [Playwright](https://playwright.dev/mcp/configuration/browser-extension)) |
 
-Every tool hands sign-ins and captchas back to the user; none solves them. Conclusion: "the user's browser" is available on a desktop with the user present and unreliable in unattended scheduled runs, so a run must work without it and treat it as an extra (BRD constraints).
+Every tool hands sign-ins and captchas back to the user; none solves them. Conclusion: "the user's browser" is available on a desktop with the user present and unreliable in unattended scheduled runs, so a run must work without it and treat it as an extra (BRD constraints). Where a session persists (the user's own Chrome on the desktop, ChatGPT agent's cloud browser after a takeover sign-in), a scheduled run can reuse it without the user, so the rules let any run use an existing session and queue a sign-in task only when it is missing; an approved form waits for a run with a browser instead of going back to the user.
 
 ## Mobile
 

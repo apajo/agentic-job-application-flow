@@ -22,9 +22,9 @@ function sim({ prod = true, tweak } = {}) {
   }
   tweak?.(state);
   save(state, dir);
-  const run = (now, trigger = "schedule") => {
+  const run = (now, trigger = "schedule", opts = {}) => {
     const st = load(dir);
-    const r = runOnce(st, { dir, now, trigger });
+    const r = runOnce(st, { dir, now, trigger, ...opts });
     save(st, dir);
     return { ...r, state: st, rows: (s) => st.sheets[s].rows };
   };
@@ -94,6 +94,19 @@ test("approved packages are sent once, by the agent, only in prod with send_afte
     assert.equal(r.rows("Logs").filter((l) => l.operation === "form_submit").length, sent.length);
     const again = s.run(at(2));
     assert.equal(again.rows("Logs").filter((l) => l.operation === "form_submit").length, sent.length, "never twice");
+    // no browser: an approved form stays Approved and waits; the next run with a browser submits it
+    const w = sim();
+    try {
+      w.run(at(0));
+      w.edit(approve);
+      const none = w.run(at(1), "schedule", { browser: false });
+      const forms = none.rows("Jobs").filter((j) => j.stage === "ready" && j.apply_via !== "Email");
+      assert.ok(forms.length > 0 && /Waiting for a browser: /.test(none.report));
+      assert.ok(forms.every((j) => none.rows("ToDo").find((t) => t.job_id === j.job_id && t.task_type === "approval").status === "Approved"));
+      assert.equal(none.rows("Logs").filter((l) => l.operation === "form_submit").length, 0);
+      const later = w.run(at(2));
+      assert.ok(forms.every((f) => later.rows("Jobs").find((j) => j.job_id === f.job_id).stage === "submitted"));
+    } finally { w.cleanup(); }
     // not approved, dev, or send_after_approval=FALSE: nothing is sent
     for (const mode of ["pending", "dev", "send_after_approval"]) {
       const t = sim({ prod: mode !== "dev", tweak: (st) => { if (mode === "dev") setting(st, "environment", "dev"); if (mode === "send_after_approval") setting(st, "send_after_approval", false); } });

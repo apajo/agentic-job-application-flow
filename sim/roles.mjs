@@ -59,8 +59,9 @@ function classify(subject, body) {
 }
 
 class Run {
-  constructor(state, { dir, now, trigger }) {
+  constructor(state, { dir, now, trigger, browser = true }) {
     this.book = new Book(state);
+    this.browser = browser; // false: no browser or upload tool this run (R-39 keeps the task Approved)
     this.dir = dir;
     this.p = paths(dir);
     this.now = now;
@@ -344,7 +345,7 @@ class Run {
     }
   }
 
-  /** One send or submission; false when it cannot be done (task back to Pending). Never twice. */
+  /** One send or submission; false when it cannot be done (no browser: stays Approved; else back to Pending). Never twice. */
   send(role, job) {
     if (job.apply_via === "Email") {
       if (blank(job.draft_url)) { this.blocker(job, "no application draft"); return false; }
@@ -356,6 +357,7 @@ class Run {
           record_type: "Jobs", record_id: job.job_id, message: "approved application sent" });
       }
     } else {
+      if (!this.browser) { this.report.push(`Waiting for a browser: ${job.company_name} - ${job.job_title}`); return false; }
       this.op("form", "browser_turns");
       this.log(role, { operation: "form_submit", target: job.apply_to ?? "unknown", query: job.job_id, result_count: 1,
         elapsed_s: COST.form, record_type: "Jobs", record_id: job.job_id, message: `approved ${job.apply_via} submission` });
@@ -513,9 +515,9 @@ function enabledRoles(agents, trigger) {
 }
 
 /** One simulated run. Returns { runId, status, headline, report, metrics }. */
-export function runOnce(state, { dir, now = new Date(), trigger = "manual" } = {}) {
+export function runOnce(state, { dir, now = new Date(), trigger = "manual", browser = true } = {}) {
   if (!TRIGGERS.includes(trigger)) throw new Error(`unknown trigger ${trigger}`);
-  const run = new Run(state, { dir, now, trigger });
+  const run = new Run(state, { dir, now, trigger, browser });
   const runRow = run.book.append("AgentRuns", { run_id: run.runId, started_at: iso(now), trigger, status: "running",
     config_revision: Number(run.book.setting("configuration_revision", 1)) });
   const done = (status, error) => {
