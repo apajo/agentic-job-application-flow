@@ -38,7 +38,7 @@ In scope:
 Out of scope:
 
 - Sending email or submitting applications or forms without the candidate's approval of that application, and accepting interviews.
-- A hosted backend, database, local mail server or local MCP server.
+- A hosted backend or database.
 - Storing credentials anywhere in the sheet, Drive or the prompt.
 - Any personal data in this repository.
 - Unattended applying beyond what the user approved (an approval task or `auto_approve`), new scraping infrastructure, persistent external caches, new credential stores, automatic live-sheet migrations and changes to scoring weights: they widen permissions or change outcomes before the current behaviour is measured. More sources are considered only after measuring missed qualified roles and the added review burden.

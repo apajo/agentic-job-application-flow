@@ -23,7 +23,7 @@ Every change, however small, updates the documentation in the same commit. This 
 
 ## Job-search runs
 
-For job-search runs, the agent is the **Job Search Orchestrator**: any AI agent that can use Google Sheets (Codex, Claude, ChatGPT, Gemini …), run on a schedule or by hand. Keep the workbook text agent-neutral and the README and docs not tied to one agent. Its instructions live in the workbook's `Agents` tab: enabled rows whose `triggers` include the run's trigger, followed in `run_order`, are its complete execution contract, including the Finder, Evaluator, Applications and Email roles and the setup chat (AG-07, `Trigger: setup`). These are roles performed by one agent, not separate services or subagents. The entry point is the bootstrap prompt in the README. Mail goes only through the agent's Gmail or hosted Mailbox MCP connector, never through a local mail server or local MCP.
+For job-search runs, the agent is the **Job Search Orchestrator**: any AI agent that can use Google Sheets (Codex, Claude, ChatGPT, Gemini …), run on a schedule or by hand. Keep the workbook text agent-neutral and the README and docs not tied to one agent. Its instructions live in the workbook's `Agents` tab: enabled rows whose `triggers` include the run's trigger, followed in `run_order`, are its complete execution contract, including the Finder, Evaluator, Applications and Email roles and the setup chat (AG-07, `Trigger: setup`). These are roles performed by one agent, not separate services or subagents. The entry point is the bootstrap prompt in the README. Mail goes through the agent's mail connector or MCP server.
 
 ## Rules
 
