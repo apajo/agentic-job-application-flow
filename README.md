@@ -38,6 +38,8 @@ Default setup happens interactively with the agent:
    - Read your CV (Drive link or text) into `cv_source` and propose profile/experience rows.
    - Ask for confirmation before writing any row.
    - Help select target occupations and search queries.
+
+   **Tip: let the agent grill you.** You don't need to fill the tabs yourself. Ask the setup chat to interview you ("grill me"): it asks about your experience, skills, pay, locations and limits a few questions at a time, and writes only the answers you confirm to the Candidate, CandidateExperience and Occupations tabs. Fewer gaps now means fewer questions in ToDo later.
 4. **Test & Schedule:**
    - **Test:** Run a chat with `Trigger: manual` and check **ToDo**, **AgentRuns**, and **Logs**.
    - **Schedule:** Set your agent or cron to run every 12 hours with `Trigger: schedule`, and keep `discovery_interval_hours` equal to that interval. Start each scheduled run in a new chat (not one long chat), at low or medium reasoning effort, and turn on notifications for the task. Optionally add a second task with `Trigger: submit` at low effort to send approved packages sooner.
